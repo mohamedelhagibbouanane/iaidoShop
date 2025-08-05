@@ -1,0 +1,627 @@
+/* ------------------------------Tipo de letras del documento------------------------------------ */
+/* Tipo de letras estilo Japones */
+
+@font-face {
+    font-family: 'Hiro Misake';
+    src: url('../fuentes/HIROMISAKE.ttf') format('truetype');
+    font-weight: 300;
+}
+
+html {
+    font-family: 'Hiro Misake', sans-serif;
+}
+
+/* ----------------------------------------Header-------------------------------------------------------- */
+/* Header flotante ,se fija el header y se le da una alturafija y se aplica un scroll a todo el main*/
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #f0f0f0;
+    height: 158px;
+
+}
+
+main section {
+    scroll-margin-top: 180px;
+}
+
+/* ajustes responsive para que no crezca el padre exesivamente con el cambio de resolución */
+@media (max-width:400px) {
+    header {
+        height: 100px;
+
+    }
+
+    main section {
+        scroll-margin-top: 100px;
+    }
+
+}
+
+@media (min-width:1500px) {
+    header {
+        height: 228px;
+
+    }
+
+    main section {
+        scroll-margin-top: 250px;
+    }
+    @media (min-width:2405px) {
+        header {
+            height: 500px;
+    
+        }
+    
+        main section {
+            scroll-margin-top: 500px;
+        }
+    
+}
+}
+
+/* Elemento padre para ordenar los flex del header */
+.parent_header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 2%;
+    margin-right: 5%;
+
+    @media (max-width:1006px) {
+        h5 {
+
+            font-size: 0.70rem;
+        }
+
+        p {
+            font-size: 0.50rem;
+        }
+
+        img {
+            height: 18%;
+            width: 18%;
+
+        }
+
+    }
+
+    @media (min-width:745px) {
+        h5 {
+
+            font-size: 1rem;
+        }
+
+        p {
+
+            font-size: 1rem;
+        }
+
+        img {
+            height: 10%;
+            width: 10%;
+
+        }
+
+    }
+}
+
+/* estilos de los hijos del los hijos de header */
+.header_item {
+    opacity: .9;
+    height: 10vh;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 0.75rem;
+    justify-content: center;
+    text-align: center;
+
+    p,
+    h5 {
+        margin: 0;
+    }
+
+}
+
+
+/* ---------------------------------Barra de navigación----------------------- */
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #608613;
+    ;
+    opacity: 110%;
+    text-align: center;
+    height: 2rem;
+
+
+
+
+    a {
+        text-decoration: none;
+        color: white;
+        padding: 10px;
+        display: inline-block;
+        color: black;
+    }
+
+    @media(max-width:650px) {
+
+        a {
+
+            font-size: 0.70rem;
+        }
+    }
+
+    a:hover {
+
+        font-weight: bolder;
+        color: brown;
+
+    }
+
+
+}
+
+
+
+/*----------------------------------------- ajustes de main--------------------------- */
+.inicio_parent {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 2%;
+
+    img {
+        border-radius: 2%;
+    }
+
+    @media(max-width:860px) {
+
+        img {
+
+            height: 70%;
+            width: 70%;
+        }
+    }
+}
+
+.barra {
+    background-color: rgba(76, 102, 25, 0.664);
+    padding-top: 0.5%;
+    padding-bottom: 0.5%;
+}
+.barra:hover{
+    background-color: #0056b3;
+}
+.container {
+
+    width: 100%;
+    display: flex;
+    max-width: 50rem;
+}
+
+.img_inicio {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: rgba(76, 102, 25, 0.664);
+    margin-top: 1%;
+}
+
+
+
+
+/* ----------------Tarjetas de productos------------------------------------------------- */
+.card {
+    display: flex;
+    width: 100%;
+    margin: 20px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.2);
+    cursor: default;
+    transition: all 400ms ease;
+    align-items: center;
+    flex-direction: column
+}
+
+.card img {
+    display: block;
+    /* Asegura que no haya espacio extra */
+    width: 100%;
+    /* La imagen ocupará todo el ancho disponible */
+    height: auto;
+    /* Mantiene las proporciones originales */
+}
+
+.card:hover {
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card_organizer {
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite que los elementos se ajusten en filas en pantallas más pequeñas */
+    justify-content: space-around;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.contenido {
+    text-align: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 10%;
+    margin-right: 10%;
+
+    h3,
+    p {
+        margin: 0;
+    }
+
+    table {
+        margin-top: 2%;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    td,
+    th {
+
+        border: solid 0.063rem black;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+        padding-top: 0.625rem;
+        padding-bottom: 0.625rem;
+    }
+}
+
+.margin {
+    margin-top: 5% !important;
+    margin-bottom: 5% !important;
+}
+
+
+
+
+.div_size {
+    display: flex;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+
+    img {
+        height: 100%;
+        width: 40%;
+
+    }
+
+}
+
+button {
+    margin-bottom: 5%;
+    width: 130px;
+    height: 3.125rem;
+    background-color: rgba(76, 102, 25, 0.664);
+    color: white;
+    border-radius: 5%;
+    border: none;
+
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.center {
+    display: none;
+    /* La tabla está oculta por defecto */
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 80%;
+}
+
+.center td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+.center th {
+    background-color: #f2f2f2;
+}
+
+/* Muestra la tabla cuando el checkbox está seleccionado */
+#toggle-details,
+#toggle-details2,
+#toggle-details3 {
+    display: none;
+}
+
+#toggle-details:checked~.center,
+#toggle-details2:checked~.center,
+#toggle-details3:checked~.center {
+    display: table;
+
+}
+
+.toggle-label {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 10px 20px;
+    background-color: rgba(76, 102, 25, 0.664);
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.toggle-label:hover {
+    background-color: #0056b3;
+}
+
+/* Estilo para fieldsets */
+fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid #ccc;
+    padding: 1rem;
+    border-radius: 5px;
+    margin: 1rem 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+    gap: 1rem;
+}
+
+/* Estilo para leyendas */
+legend {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Botones de envío y cancelación */
+.submit {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.submit button {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(76, 102, 25, 0.664);
+    color: white;
+    cursor: pointer;
+}
+
+.submit button:hover {
+    background-color: #0056b3;
+}
+
+/* Estilo para método de contacto */
+.metodo_contactos {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.metodo_contactos label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Clase para espaciado adicional */
+.space {
+    margin-top: 2%;
+}
+
+/* Estilo responsivo */
+/* Reduce el ancho en pantallas pequeñas */
+@media (max-width: 400px) {
+    form {
+        padding: 0rem;
+        width: 90%;
+        margin-right: 4rem;
+    }
+
+    /* Botones en columna */
+    .submit {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* Opciones de contacto en columna */
+    .metodo_contactos {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+#horarios {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.footer_parent {
+
+    background-color: #608613;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+
+}
+
+.social_media {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2%;
+    gap: 1rem;
+
+}
+
+.social_media img {
+    height: 20px;
+    width: auto;
+    object-fit: contain;
+
+    /* Asegura que las imágenes no se deformen */
+    @media(min-width:526px) {
+        height: 40px;
+        width: auto;
+        object-fit: contain;
+        /* Asegura que las imágenes no se deformen */
+    }
+}
+
+.social_media p {
+    font-size: 130%;
+
+  
+}
+
+.direccion {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1%;
+    gap: 10px;
+    h3{
+        font-size: medium;
+    }
+    @media(max-width:526px) {
+        font-size: 60%;
+    }
+
+
+}
+
+.direccion img {
+    height: 20px;
+    width: auto;
+    object-fit: contain;
+}
+
+
+.datos_contacto {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1%;
+ 
+}
+
+.telefono {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 1%;
+    gap: 10px;
+    @media(max-width:526px) {
+        font-size: 60%;
+    }
+}
+
+.telefono h3{
+    h3{
+        font-size: medium;
+    }
+}
+.telefono img {
+    height: 20px;
+    width: auto;
+    object-fit: contain;
+}
+.mail {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 3%;
+    @media(max-width:526px) {
+        font-size: 60%;
+    }
+}
+
+.mail h3{
+    h3{
+        font-size: medium;
+    }
+   
+}
+.mail img {
+    height: 20px;
+    width: auto;
+    object-fit: contain;
+}
+
+
+
+
+.privacidad {
+    a {
+        text-decoration: none;
+        color: black;
+    }
+
+    @media(max-width:526px) {
+        font-size: 60%;
+    }
+}
+.privacidad h3{
+    h3{
+        font-size: medium;
+    }
+}
+.contactenos{
+    display: flex;
+    margin-bottom: 2%;
+    
+    a {
+        text-decoration: none;
+        color: black;
+    }
+    h3{
+        font-size: medium;
+    }
+
+}
